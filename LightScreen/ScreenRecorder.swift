@@ -96,11 +96,17 @@ class ScreenRecorder: ObservableObject {
         let filter = SCContentFilter(display: display, excludingWindows: [])
         let configuration = SCStreamConfiguration()
         
-        configuration.width = Int(rect.width)
-        configuration.height = Int(rect.height)
-        configuration.captureArea = rect
+        configuration.width = Int(rect.width * 2)
+        configuration.height = Int(rect.height * 2)
+        configuration.sourceRect = CGRect(
+            x: rect.origin.x / display.frame.width,
+            y: rect.origin.y / display.frame.height,
+            width: rect.width / display.frame.width,
+            height: rect.height / display.frame.height
+        )
         configuration.minimumFrameInterval = CMTime(value: 1, timescale: 30)
         configuration.pixelFormat = kCVPixelFormatType_32BGRA
+        configuration.showsCursor = true
         
         let stream = SCStream(filter: filter, configuration: configuration, delegate: nil)
         captureSession = stream
@@ -134,7 +140,11 @@ class ScreenRecorder: ObservableObject {
         isRecording = false
         
         Task {
-            await captureSession?.stopCapture()
+            do {
+                try await captureSession?.stopCapture()
+            } catch {
+                print("停止录制失败: \(error)")
+            }
             captureSession = nil
             
             assetWriterInput?.markAsFinished()

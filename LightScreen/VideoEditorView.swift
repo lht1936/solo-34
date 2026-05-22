@@ -42,6 +42,8 @@ struct VideoEditorView: View {
     @State private var maxFileSize: Double = 50
     @State private var exportFormat: ExportFormat = .mp4
     @State private var exportMessage = ""
+    @State private var trimStart: Double = 0
+    @State private var trimEnd: Double = 0
     
     enum ExportFormat {
         case mp4, gif
@@ -62,6 +64,17 @@ struct VideoEditorView: View {
         .padding()
         .onAppear {
             player = AVPlayer(url: videoURL)
+            trimStart = videoEditor.trimRange.lowerBound
+            trimEnd = videoEditor.trimRange.upperBound
+        }
+        .onChange(of: trimStart) { newValue in
+            videoEditor.trimRange = newValue...trimEnd
+        }
+        .onChange(of: trimEnd) { newValue in
+            videoEditor.trimRange = trimStart...newValue
+        }
+        .onChange(of: videoEditor.videoDuration) { newValue in
+            trimEnd = newValue
         }
         .sheet(isPresented: $showTextInput) {
             textInputSheet
@@ -131,11 +144,11 @@ struct VideoEditorView: View {
                         .foregroundColor(.secondary)
                     
                     HStack {
-                        TextField("开始", value: $videoEditor.trimRange.lowerBound, formatter: NumberFormatter())
+                        TextField("开始", value: $trimStart, formatter: NumberFormatter())
                             .textFieldStyle(.roundedBorder)
                             .frame(width: 80)
                         Text("-")
-                        TextField("结束", value: $videoEditor.trimRange.upperBound, formatter: NumberFormatter())
+                        TextField("结束", value: $trimEnd, formatter: NumberFormatter())
                             .textFieldStyle(.roundedBorder)
                             .frame(width: 80)
                         Text("秒")

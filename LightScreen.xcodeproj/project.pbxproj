@@ -284,13 +284,8 @@
 				DEVELOPMENT_ASSET_PATHS = "\"LightScreen/Preview Assets.xcassets\"";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "LightScreen/LightScreen-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = LightScreen;
-				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "需要录屏权限";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "需要麦克风权限";
-				INFOPLIST_KEY_NSScreenCaptureDescription = "需要录屏权限";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -315,13 +310,8 @@
 				DEVELOPMENT_ASSET_PATHS = "\"LightScreen/Preview Assets.xcassets\"";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "LightScreen/LightScreen-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = LightScreen;
-				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "需要录屏权限";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "需要麦克风权限";
-				INFOPLIST_KEY_NSScreenCaptureDescription = "需要录屏权限";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

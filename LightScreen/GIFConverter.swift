@@ -2,7 +2,6 @@ import Foundation
 import AVFoundation
 import ImageIO
 import UniformTypeIdentifiers
-import MobileCoreServices
 
 @MainActor
 class GIFConverter: ObservableObject {
@@ -60,7 +59,7 @@ class GIFConverter: ObservableObject {
             currentTime += frameInterval
         }
         
-        guard let destination = CGImageDestinationCreateWithURL(outputURL as CFURL, kUTTypeGIF, times.count, nil) else {
+        guard let destination = CGImageDestinationCreateWithURL(outputURL as CFURL, UTType.gif.identifier as CFString, times.count, nil) else {
             throw NSError(domain: "GIFConverter", code: -2, userInfo: [NSLocalizedDescriptionKey: "无法创建 GIF 目标"])
         }
         
